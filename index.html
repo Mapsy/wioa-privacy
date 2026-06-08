@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<title>Privacy – Waar is onze Angel?</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg: #f5f2eb;
+    --paper: #fffef9;
+    --text: #2a2825;
+    --muted: #7a7568;
+    --accent: #4a7c5f;
+    --accent-light: #d4e8dc;
+    --border: #e0ddd4;
+    --paw: #4a7c5f;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    background-color: var(--bg);
+    background-image:
+        radial-gradient(circle at 15% 20%, rgba(74,124,95,0.06) 0%, transparent 50%),
+        radial-gradient(circle at 85% 80%, rgba(74,124,95,0.04) 0%, transparent 50%);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    min-height: 100vh;
+}
+
+.page {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 60px 24px 80px;
+}
+
+/* Header */
+header {
+    text-align: center;
+    margin-bottom: 48px;
+}
+
+.logo-wrap {
+    display: inline-block;
+    margin-bottom: 24px;
+}
+
+.logo {
+    width: 100px;
+    height: 100px;
+    border-radius: 24px;
+    object-fit: cover;
+    box-shadow: 0 8px 32px rgba(74,124,95,0.18), 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.logo-fallback {
+    width: 100px;
+    height: 100px;
+    border-radius: 24px;
+    background: linear-gradient(135deg, var(--accent) 0%, #2d5c42 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.8rem;
+    box-shadow: 0 8px 32px rgba(74,124,95,0.18);
+}
+
+h1 {
+    font-family: 'Lora', Georgia, serif;
+    font-size: 2.4rem;
+    font-weight: 600;
+    color: var(--accent);
+    letter-spacing: -0.02em;
+    margin-bottom: 6px;
+}
+
+.app-name {
+    font-size: 0.95rem;
+    color: var(--muted);
+    font-style: italic;
+    font-family: 'Lora', serif;
+}
+
+/* Lang switch */
+.lang-switch {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 28px;
+}
+
+.lang-switch button {
+    background: none;
+    border: 1.5px solid var(--border);
+    color: var(--muted);
+    padding: 7px 20px;
+    border-radius: 100px;
+    cursor: pointer;
+    font-size: 0.82rem;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    transition: all 0.2s ease;
+    background-color: var(--paper);
+}
+
+.lang-switch button:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.lang-switch button.active {
+    background-color: var(--accent);
+    border-color: var(--accent);
+    color: white;
+}
+
+/* Divider */
+.divider {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 36px 0 28px;
+    color: var(--muted);
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+.divider::before, .divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+}
+
+/* Sections */
+.section { display: none; }
+.section.active { display: block; }
+
+h2 {
+    font-family: 'Lora', serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 10px;
+    margin-top: 32px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+h2::before {
+    content: '';
+    display: inline-block;
+    width: 4px;
+    height: 18px;
+    background: var(--accent);
+    border-radius: 2px;
+    flex-shrink: 0;
+}
+
+p {
+    color: var(--text);
+    font-size: 0.97rem;
+    margin-bottom: 10px;
+    opacity: 0.9;
+}
+
+strong {
+    font-weight: 500;
+    color: var(--text);
+}
+
+/* Cards */
+.card {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 22px 24px;
+    margin-top: 14px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.03);
+}
+
+.card ul {
+    list-style: none;
+    padding: 0;
+}
+
+.card ul li {
+    padding: 5px 0;
+    padding-left: 24px;
+    position: relative;
+    font-size: 0.95rem;
+    color: var(--text);
+    opacity: 0.88;
+}
+
+.card ul li::before {
+    content: '🐾';
+    position: absolute;
+    left: 0;
+    font-size: 0.75rem;
+    top: 6px;
+}
+
+.check-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 7px 0;
+    font-size: 0.95rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.check-row:last-child { border-bottom: none; }
+
+.check-icon {
+    width: 22px;
+    height: 22px;
+    background: var(--accent-light);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 0.7rem;
+    color: var(--accent);
+    font-weight: 600;
+}
+
+/* Store badges */
+.store-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 3px 10px;
+    margin-bottom: 4px;
+}
+
+footer {
+    margin-top: 64px;
+    text-align: center;
+    font-size: 0.82rem;
+    color: var(--muted);
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+}
+
+footer a {
+    color: var(--accent);
+    text-decoration: none;
+}
+
+@media (max-width: 480px) {
+    h1 { font-size: 1.9rem; }
+    .page { padding: 40px 18px 60px; }
+}
+</style>
+
+<script>
+function setLang(lang) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.getElementById(lang).classList.add('active');
+    document.querySelectorAll('.lang-switch button').forEach(b => b.classList.remove('active'));
+    document.getElementById('btn-' + lang).classList.add('active');
+    document.documentElement.lang = lang;
+}
+</script>
+</head>
+
+<body>
+<div class="page">
+
+<header>
+    <div class="logo-wrap">
+        <img src="logo.jpg" alt="Waar is onze Angel?" class="logo"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="logo-fallback" style="display:none">🐾</div>
+    </div>
+    <h1>Privacy</h1>
+    <p class="app-name">Waar is onze Angel?</p>
+
+    <div class="lang-switch">
+        <button id="btn-nl" class="active" onclick="setLang('nl')">NL</button>
+        <button id="btn-en" onclick="setLang('en')">EN</button>
+    </div>
+</header>
+
+<!-- ===== DUTCH ===== -->
+<div id="nl" class="section active">
+
+<p>Deze privacyverklaring is van toepassing op de app <strong>"Waar is onze Angel?"</strong>.</p>
+
+<h2>Gegevensverzameling</h2>
+<p>
+    De app <strong>verzamelt geen persoonsgegevens</strong>.
+    Er worden geen accounts, namen, e-mailadressen of andere identificeerbare gegevens gebruikt of opgeslagen.
+</p>
+
+<h2>Locatiegegevens</h2>
+<p>
+    De locatie van de gebruiker wordt uitsluitend gebruikt om meldingen te tonen
+    over een vermiste hond in de directe omgeving.
+    Deze locatiegegevens worden <strong>tijdelijk lokaal opgeslagen</strong> op het apparaat
+    en worden <strong>nooit gedeeld met derden</strong>.
+</p>
+
+<div class="divider">App Stores</div>
+
+<div style="margin-top: 0">
+    <div class="store-label">Apple App Store</div>
+    <div class="card">
+        <ul>
+            <li>Geen persoonsgegevens verzameld</li>
+            <li>Tijdelijk locatieopslag (lokaal, niet gedeeld)</li>
+            <li>Niet gekoppeld aan identiteit</li>
+            <li>Geen tracking</li>
+        </ul>
+    </div>
+</div>
+
+<div style="margin-top: 20px">
+    <div class="store-label">▶ Google Play – Data Safety</div>
+    <div class="card">
+        <div class="check-row">
+            <span class="check-icon">✓</span>
+            <span>Geen gegevensverzameling</span>
+        </div>
+        <div class="check-row">
+            <span class="check-icon">✓</span>
+            <span>Geen gegevensdeling met derden</span>
+        </div>
+        <div class="check-row">
+            <span class="check-icon">✓</span>
+            <span>Alleen tijdelijk, lokaal locatiegebruik</span>
+        </div>
+    </div>
+</div>
+
+</div>
+
+<!-- ===== ENGLISH ===== -->
+<div id="en" class="section">
+
+<p>This privacy policy applies to the app <strong>"Waar is onze Angel?"</strong>.</p>
+
+<h2>Data Collection</h2>
+<p>
+    The app <strong>does not collect personal data</strong>.
+    No accounts, names, email addresses, or any other identifiable information is used or stored.
+</p>
+
+<h2>Location Data</h2>
+<p>
+    Location is used solely to show alerts about a missing dog nearby.
+    Location data is <strong>stored temporarily on the device only</strong>
+    and is <strong>never shared with third parties</strong>.
+</p>
+
+<div class="divider">App Stores</div>
+
+<div style="margin-top: 0">
+    <div class="store-label">Apple App Store</div>
+    <div class="card">
+        <ul>
+            <li>No personal data collected</li>
+            <li>Temporary location storage (local, not shared)</li>
+            <li>Not linked to identity</li>
+            <li>No tracking</li>
+        </ul>
+    </div>
+</div>
+
+<div style="margin-top: 20px">
+    <div class="store-label">▶ Google Play – Data Safety</div>
+    <div class="card">
+        <div class="check-row">
+            <span class="check-icon">✓</span>
+            <span>No data collected</span>
+        </div>
+        <div class="check-row">
+            <span class="check-icon">✓</span>
+            <span>No data shared with third parties</span>
+        </div>
+        <div class="check-row">
+            <span class="check-icon">✓</span>
+            <span>Temporary local location use only</span>
+        </div>
+    </div>
+</div>
+
+</div>
+
+<footer>
+    <p>© Waar is onze Angel? &nbsp;·&nbsp; <a href="mailto:info@mapsystems.nl">info@mapsystems.nl</a></p>
+</footer>
+
+</div>
+</body>
+</html>
